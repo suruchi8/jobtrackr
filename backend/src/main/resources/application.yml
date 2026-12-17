@@ -1,0 +1,11 @@
+spring:
+    application:
+      name: jobtrackr
+    datasource:
+      url: ${DB_URL:jdbc:postgresql://localhost:5433/jobtrackr}
+      username: ${DB_USERNAME:jobtrackr}
+      password: ${DB_PASSWORD:jobtrackr}
+    jpa:
+      hibernate:
+        ddl-auto: validate
+      open-in-view: false
