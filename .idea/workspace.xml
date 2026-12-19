@@ -5,9 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="721bc9db-cb3c-4046-86ed-194536f3ec79" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/application/JobApplicationRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/user/UserRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/test/java/io/github/suruchi8/jobtrackr/application/JobApplicationRepositoryTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/test/java/io/github/suruchi8/jobtrackr/TestcontainersConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/test/java/io/github/suruchi8/jobtrackr/TestcontainersConfiguration.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,8 +23,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="Interface" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -57,6 +57,9 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JUnit.JobApplicationRepositoryTest.cannotFindAnotherUserApplication.executor": "Run",
+    "JUnit.JobApplicationRepositoryTest.executor": "Run",
+    "JUnit.JobApplicationRepositoryTest.findUserByEmailIgnoreCase.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
@@ -71,7 +74,54 @@
     "settings.editor.selected.configurable": "reference.settings.project.maven.importing"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="JUnit.JobApplicationRepositoryTest.cannotFindAnotherUserApplication">
+    <configuration name="JobApplicationRepositoryTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="jobtrackr" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="io.github.suruchi8.jobtrackr.application.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="io.github.suruchi8.jobtrackr.application" />
+      <option name="MAIN_CLASS_NAME" value="io.github.suruchi8.jobtrackr.application.JobApplicationRepositoryTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="JobApplicationRepositoryTest.cannotFindAnotherUserApplication" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="jobtrackr" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="io.github.suruchi8.jobtrackr.application.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="io.github.suruchi8.jobtrackr.application" />
+      <option name="MAIN_CLASS_NAME" value="io.github.suruchi8.jobtrackr.application.JobApplicationRepositoryTest" />
+      <option name="METHOD_NAME" value="cannotFindAnotherUserApplication" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="JobApplicationRepositoryTest.findUserByEmailIgnoreCase" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="jobtrackr" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="io.github.suruchi8.jobtrackr.application.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="io.github.suruchi8.jobtrackr.application" />
+      <option name="MAIN_CLASS_NAME" value="io.github.suruchi8.jobtrackr.application.JobApplicationRepositoryTest" />
+      <option name="METHOD_NAME" value="findUserByEmailIgnoreCase" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="BackendApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
       <module name="jobtrackr" />
@@ -88,6 +138,9 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.JobApplicationRepositoryTest.cannotFindAnotherUserApplication" />
+        <item itemvalue="JUnit.JobApplicationRepositoryTest.findUserByEmailIgnoreCase" />
+        <item itemvalue="JUnit.JobApplicationRepositoryTest" />
         <item itemvalue="Spring Boot.BackendApplication" />
       </list>
     </recent_temporary>
