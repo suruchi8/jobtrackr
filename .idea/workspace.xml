@@ -5,9 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="721bc9db-cb3c-4046-86ed-194536f3ec79" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/backend/src/test/java/io/github/suruchi8/jobtrackr/application/JobApplicationRepositoryTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/auth/AuthService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/auth/RegisterRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/auth/UserResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/common/ConflictException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/config/SecurityConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/test/java/io/github/suruchi8/jobtrackr/TestcontainersConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/test/java/io/github/suruchi8/jobtrackr/TestcontainersConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/test/java/io/github/suruchi8/jobtrackr/application/JobApplicationRepositoryTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/test/java/io/github/suruchi8/jobtrackr/application/JobApplicationRepositoryTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,6 +28,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Interface" />
+        <option value="Record" />
         <option value="Class" />
       </list>
     </option>
@@ -74,7 +79,7 @@
     "settings.editor.selected.configurable": "reference.settings.project.maven.importing"
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.JobApplicationRepositoryTest.cannotFindAnotherUserApplication">
+  <component name="RunManager" selected="Spring Boot.BackendApplication">
     <configuration name="JobApplicationRepositoryTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="jobtrackr" />
       <extension name="coverage">
@@ -138,10 +143,10 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.BackendApplication" />
         <item itemvalue="JUnit.JobApplicationRepositoryTest.cannotFindAnotherUserApplication" />
         <item itemvalue="JUnit.JobApplicationRepositoryTest.findUserByEmailIgnoreCase" />
         <item itemvalue="JUnit.JobApplicationRepositoryTest" />
-        <item itemvalue="Spring Boot.BackendApplication" />
       </list>
     </recent_temporary>
   </component>
