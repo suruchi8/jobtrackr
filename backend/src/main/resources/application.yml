@@ -9,3 +9,10 @@ spring:
       hibernate:
         ddl-auto: validate
       open-in-view: false
+
+
+
+jobtrackr:
+  jwt:
+    secret: ${JWT_SECRET:local-dev-secret-change-me-please-32chars}
+    expiration: ${JWT_EXPIRATION:24h}
