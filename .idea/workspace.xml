@@ -5,10 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="721bc9db-cb3c-4046-86ed-194536f3ec79" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/application/JobApplicationRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/application/JobApplicationResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/application/JobApplicationService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/application/StatusUpdateRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/application/JobApplicationController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
