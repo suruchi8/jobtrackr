@@ -5,7 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="721bc9db-cb3c-4046-86ed-194536f3ec79" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/common/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/common/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/application/JobApplicationRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/application/JobApplicationResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/application/JobApplicationService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/io/github/suruchi8/jobtrackr/application/StatusUpdateRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,9 +26,9 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Interface" />
-        <option value="Class" />
-        <option value="Record" />
         <option value="Exception" />
+        <option value="Record" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -139,9 +143,9 @@
     <recent_temporary>
       <list>
         <item itemvalue="Spring Boot.BackendApplication" />
+        <item itemvalue="JUnit.JobApplicationRepositoryTest" />
         <item itemvalue="JUnit.JobApplicationRepositoryTest.cannotFindAnotherUserApplication" />
         <item itemvalue="JUnit.JobApplicationRepositoryTest.findUserByEmailIgnoreCase" />
-        <item itemvalue="JUnit.JobApplicationRepositoryTest" />
       </list>
     </recent_temporary>
   </component>
