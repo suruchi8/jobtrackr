@@ -1,7 +1,11 @@
 package io.github.suruchi8.jobtrackr.application;
 
 import io.github.suruchi8.jobtrackr.common.NotFoundException;
+import io.github.suruchi8.jobtrackr.common.PageResponse;
 import io.github.suruchi8.jobtrackr.user.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,9 +25,9 @@ public class JobApplicationService {
         this.users = users;
     }
 
-    public List<JobApplicationResponse> list(Long userId) {
-        return applications.findByUserId(userId).stream()
-                .map(JobApplicationResponse::from).toList();
+    public PageResponse<JobApplicationResponse> list(Long userId, Pageable pageable) {
+        return PageResponse.from(applications.findByUserId(userId, pageable)
+                .map(JobApplicationResponse::from));
     }
     public JobApplicationResponse get(Long userId, Long id){
         return JobApplicationResponse.from(find(userId,id));

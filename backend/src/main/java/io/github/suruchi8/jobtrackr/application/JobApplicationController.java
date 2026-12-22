@@ -1,6 +1,12 @@
 package io.github.suruchi8.jobtrackr.application;
 
+import io.github.suruchi8.jobtrackr.common.PageResponse;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -15,9 +21,15 @@ public class JobApplicationController {
     public JobApplicationController(JobApplicationService service) {
         this.service = service;
     }
+
+
+
     @GetMapping
-    public List<JobApplicationResponse> list(@AuthenticationPrincipal Jwt jwt) {
-       return service.list(userId(jwt));
+    public PageResponse<JobApplicationResponse> list(@AuthenticationPrincipal Jwt jwt,
+                                                     @ParameterObject @PageableDefault(size = 20,sort = "createdAt",
+                                                     direction = Sort.Direction.DESC) Pageable pageable)
+    {
+        return service.list(userId(jwt),pageable);
     }
 
 @GetMapping("/{id}")
