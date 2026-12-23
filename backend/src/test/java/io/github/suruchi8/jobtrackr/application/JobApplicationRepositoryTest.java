@@ -7,8 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Transactional;
-import org.testcontainers.utility.TestcontainersConfiguration;
-
+import io.github.suruchi8.jobtrackr.TestcontainersConfiguration;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
