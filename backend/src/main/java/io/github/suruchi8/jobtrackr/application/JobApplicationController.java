@@ -26,10 +26,12 @@ public class JobApplicationController {
 
     @GetMapping
     public PageResponse<JobApplicationResponse> list(@AuthenticationPrincipal Jwt jwt,
+                                                     @RequestParam(required = false) ApplicationStatus status,
+                                                     @RequestParam(required = false) String q,
                                                      @ParameterObject @PageableDefault(size = 20,sort = "createdAt",
                                                      direction = Sort.Direction.DESC) Pageable pageable)
     {
-        return service.list(userId(jwt),pageable);
+        return service.search(userId(jwt),status,q,pageable);
     }
 
 @GetMapping("/{id}")

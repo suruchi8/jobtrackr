@@ -3,15 +3,13 @@ package io.github.suruchi8.jobtrackr.application;
 import io.github.suruchi8.jobtrackr.common.NotFoundException;
 import io.github.suruchi8.jobtrackr.common.PageResponse;
 import io.github.suruchi8.jobtrackr.user.UserRepository;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 
-import static java.nio.file.Files.find;
+import static io.github.suruchi8.jobtrackr.application.JobApplicationSpecifications.*;
 
 @Service
 @Transactional(readOnly = true)
@@ -25,10 +23,15 @@ public class JobApplicationService {
         this.users = users;
     }
 
-    public PageResponse<JobApplicationResponse> list(Long userId, Pageable pageable) {
-        return PageResponse.from(applications.findByUserId(userId, pageable)
-                .map(JobApplicationResponse::from));
+    public PageResponse<JobApplicationResponse> search(Long userId,ApplicationStatus status,String q ,Pageable pageable)
+    {
+        Specification<JobApplication> spec = Specification.allOf(belongsTo(userId),hasStatus(status),matches(q));
+        return PageResponse.from(   //wrap it in clean json
+                applications.findAll(spec, pageable)  //ask the database
+                .map(JobApplicationResponse::from)  //converts each entity to dto
+        );
     }
+
     public JobApplicationResponse get(Long userId, Long id){
         return JobApplicationResponse.from(find(userId,id));
     }
