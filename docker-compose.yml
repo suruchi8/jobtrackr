@@ -7,5 +7,26 @@ services:
       POSTGRES_PASSWORD: jobtrackr
     ports:
       - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobtrackr -d jobtrackr"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/jobtrackr
+      DB_USERNAME: jobtrackr
+      DB_PASSWORD: jobtrackr
+      JWT_SECRET: ${JWT_SECRET:-local-docker-secret-change-me-at-least-32-chars}
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
-  db_data:
+  db-data:
