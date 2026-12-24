@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="721bc9db-cb3c-4046-86ed-194536f3ec79" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/backend/src/test/java/io/github/suruchi8/jobtrackr/application/JobApplicationRepositoryTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/test/java/io/github/suruchi8/jobtrackr/application/JobApplicationRepositoryTest.java" afterDir="false" />
-    </list>
+    <list default="true" id="721bc9db-cb3c-4046-86ed-194536f3ec79" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
