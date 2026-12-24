@@ -1,1 +1,41 @@
-<p>register works!</p>
+<div class="card">
+  <h1>Create your account</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Full name
+      <input formControlName="fullName" autocomplete="name" />
+    </label>
+    @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+      <p class="field-error">Please enter your name</p>
+    }
+
+    <label>
+      Email
+      <input formControlName="email" type="email" autocomplete="email" />
+    </label>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <p class="field-error">Please enter a valid email</p>
+    }
+
+    <label>
+      Password
+      <input formControlName="password" type="password" autocomplete="new-password" />
+    </label>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <p class="field-error">Password must be 8–72 characters</p>
+    }
+
+    @if (error()) {
+      <p class="form-error">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Creating account…' : 'Create account' }}
+    </button>
+  </form>
+
+  <p class="switch">
+    Already have an account? <a routerLink="/login">Log in</a>
+  </p>
+</div>
