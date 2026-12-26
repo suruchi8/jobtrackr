@@ -1,1 +1,37 @@
-<p>login works!</p>
+<div class="card">
+  <h1>Log in</h1>
+
+  @if (justRegistered) {
+    <p class="success">Account created! Please log in.</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Email
+      <input formControlName="email" type="email" autocomplete="email" />
+    </label>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <p class="field-error">Please enter a valid email</p>
+    }
+
+    <label>
+      Password
+      <input formControlName="password" type="password" autocomplete="current-password" />
+    </label>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <p class="field-error">Please enter your password</p>
+    }
+
+    @if (error()) {
+      <p class="form-error">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Logging in…' : 'Log in' }}
+    </button>
+  </form>
+
+  <p class="switch">
+    No account yet? <a routerLink="/register">Register</a>
+  </p>
+</div>
