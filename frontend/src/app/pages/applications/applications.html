@@ -1,1 +1,49 @@
-<p>applications works!</p>
+<h1>
+  My applications
+  @if (page(); as p) {
+    ({{ p.totalElements }})
+  }
+</h1>
+
+@if (loading()) {
+  <p>Loading…</p>
+} @else if (error()) {
+  <p class="form-error">{{ error() }}</p>
+} @else {
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Position</th>
+        <th>Status</th>
+        <th>Applied</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (app of page()?.content; track app.id) {
+        <tr>
+          <td>{{ app.company }}</td>
+          <td>{{ app.position }}</td>
+          <td>
+            <span class="badge" [class]="app.status">{{ app.status }}</span>
+          </td>
+          <td>{{ app.appliedDate | date }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" class="empty">No applications yet. Add your first one! 🚀</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+    @if (page(); as p) {
+    @if (p.totalPages > 1) {
+      <div class="pager">
+        <button (click)="previous()" [disabled]="p.page === 0">◀ Previous</button>
+        <span>Page {{ p.page + 1 }} of {{ p.totalPages }}</span>
+        <button (click)="next()" [disabled]="p.page + 1 === p.totalPages">Next ▶</button>
+
+    </div>
+    }
+  }
+}

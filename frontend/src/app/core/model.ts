@@ -19,3 +19,25 @@ export interface AuthResponse {
   expiresAt: string;
   user: User;
 }
+export type ApplicationStatus = 'WISHLIST' | 'APPLIED' | 'INTERVIEW' | 'OFFER' | 'REJECTED' | 'GHOSTED';
+
+export interface JobApplication {
+  id: number;
+  company: string;
+  position: string;
+  location: string | null;
+  jobUrl: string | null;
+  salaryRange: string | null;
+  status: ApplicationStatus;
+  appliedDate: string;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+export interface Page<T> {
+  content: T[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+}
