@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ApplicationService } from '../../core/application.service';
-import { JobApplication, Page } from '../../core/model';
+import { ApplicationStatus, JobApplication, Page } from '../../core/model';
 
 @Component({
   imports: [DatePipe],
@@ -18,6 +18,9 @@ export class Applications implements OnInit {
   protected currentPage = signal(0);
   protected readonly pageSize = 5;
 
+  protected status = signal('');
+  protected q = signal('');
+
   ngOnInit(): void {
     this.load();
   }
@@ -26,7 +29,7 @@ export class Applications implements OnInit {
     this.loading.set(true);
     this.error.set(null);
 
-    this.applicationService.list(this.currentPage(), this.pageSize).subscribe({
+    this.applicationService.list(this.currentPage(), this.pageSize, this.status(), this.q()).subscribe({
       next: (page) => {
         this.page.set(page);
         this.loading.set(false);
@@ -46,4 +49,16 @@ export class Applications implements OnInit {
     this.currentPage.set(this.currentPage() + 1);
     this.load();
   }
+
+  protected setStatus(value: string): void{
+    this.status.set(value);
+    this.currentPage.set(0); 
+    this.load();
+  }
+  protected setQuery(value: string): void {
+    this.q.set(value.trim());
+    this.currentPage.set(0); 
+    this.load();
+  }
+    protected readonly statuses: ApplicationStatus[] = ['WISHLIST', 'APPLIED', 'INTERVIEW', 'OFFER', 'REJECTED', 'GHOSTED'];
 }
