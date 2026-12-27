@@ -10,7 +10,7 @@ const SESSION_KEY = 'jobtrackr.session';
 export class AuthService {
     private http = inject(HttpClient);
     private router = inject(Router);
-    private session = signal<AuthResponse | null>(null);
+    private session = signal<AuthResponse | null>(loadSession());
 
     readonly user = computed(() => this.session()?.user ?? null);
     readonly isLoggedIn = computed(() => this.session() !== null);
@@ -36,5 +36,18 @@ export class AuthService {
         this.router.navigate(['/login']);
     }
     
+}
+
+function loadSession(): AuthResponse | null {
+    const saved = localStorage.getItem(SESSION_KEY);
+    if (!saved) {
+        return null;
+    }
+    const session: AuthResponse = JSON.parse(saved);
+    if (new Date(session.expiresAt) <= new Date()) {
+        localStorage.removeItem(SESSION_KEY);
+        return null;
+    }
+    return session;
 }
 
