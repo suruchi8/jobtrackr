@@ -1,11 +1,11 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, TitleCasePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ApplicationService } from '../../core/application.service';
 import { ApplicationStatus, JobApplication, Page } from '../../core/model';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, TitleCasePipe],
   selector: 'app-applications',
   styleUrl: './applications.scss',
   templateUrl: './applications.html',

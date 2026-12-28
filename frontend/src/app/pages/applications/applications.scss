@@ -1,38 +1,167 @@
-.pager {
+// ---------- header ----------
+.header {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  margin-bottom: 1rem;
 
-  button {
-    padding: 0.5rem 1rem;
+  h1 {
+    margin: 0;
   }
 }
+
+.add {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #1d4ed8;
+  }
+}
+
+// ---------- filters ----------
 .filters {
   display: flex;
   gap: 0.75rem;
   margin-bottom: 1rem;
 
   input {
-    flex: 1;   // the search box takes the remaining space
+    flex: 1;
   }
 
   button {
     padding: 0.6rem 1.2rem;
   }
 }
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+
+// ---------- table ----------
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+
+  th,
+  td {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  th {
+    background: #f8fafc;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+  }
+
+  tbody tr {
+    transition: background 0.15s;
+
+    &:hover {
+      background: #f8fafc;
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
 }
 
-.add {
-  padding: 0.6rem 1rem;
-  border-radius: 6px;
-  background: #2563eb;
-  color: white;
+// ---------- cells ----------
+.company {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.strong {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.muted {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.job-link {
+  margin-left: 0.3rem;
+  color: #2563eb;
   text-decoration: none;
   font-weight: 600;
+}
+
+.empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: #64748b;
+}
+
+// ---------- status badges ----------
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+
+  &::before {                    // the little colored dot ●
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &.WISHLIST  { background: #f3e8ff; color: #6b21a8; }
+  &.APPLIED   { background: #dbeafe; color: #1e40af; }
+  &.INTERVIEW { background: #fef3c7; color: #92400e; }
+  &.OFFER     { background: #dcfce7; color: #166534; }
+  &.REJECTED  { background: #fee2e2; color: #991b1b; }
+  &.GHOSTED   { background: #f1f5f9; color: #64748b; }
+}
+
+// ---------- pager ----------
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  color: #475569;
+
+  button {
+    padding: 0.5rem 1rem;
+  }
 }

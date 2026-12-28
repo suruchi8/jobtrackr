@@ -35,13 +35,35 @@
     </thead>
     <tbody>
       @for (app of page()?.content; track app.id) {
-        <tr>
-          <td>{{ app.company }}</td>
-          <td>{{ app.position }}</td>
+               <tr>
           <td>
-            <span class="badge" [class]="app.status">{{ app.status }}</span>
+            <div class="company">
+              <span class="avatar">{{ app.company.charAt(0) }}</span>
+              <div>
+                <div class="strong">{{ app.company }}</div>
+                @if (app.location) {
+                  <div class="muted">📍 {{ app.location }}</div>
+                }
+              </div>
+            </div>
           </td>
-          <td>{{ app.appliedDate | date }}</td>
+          <td>
+            <div>
+              {{ app.position }}
+              @if (app.jobUrl) {
+                <a [href]="app.jobUrl" target="_blank" rel="noopener" class="job-link" title="Open job posting">↗</a>
+              }
+            </div>
+            @if (app.salaryRange) {
+              <div class="muted">💰 {{ app.salaryRange }}</div>
+            }
+          </td>
+          <td>
+            <span class="badge" [class]="app.status">{{ app.status | titlecase }}</span>
+          </td>
+          <td class="muted">
+            {{ app.appliedDate ? (app.appliedDate | date: 'mediumDate') : '—' }}
+          </td>
         </tr>
       } @empty {
         <tr>
