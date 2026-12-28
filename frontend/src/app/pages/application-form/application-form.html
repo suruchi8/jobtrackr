@@ -1,0 +1,65 @@
+<div class="card wide">
+  <h1>New application</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Company *
+      <input formControlName="company" />
+    </label>
+    @if (form.controls.company.touched && form.controls.company.invalid) {
+      <p class="field-error">Company is required</p>
+    }
+
+    <label>
+      Position *
+      <input formControlName="position" />
+    </label>
+    @if (form.controls.position.touched && form.controls.position.invalid) {
+      <p class="field-error">Position is required</p>
+    }
+
+    <label>
+      Location
+      <input formControlName="location" placeholder="e.g. Remote, NY"/>
+    </label>
+
+    <label>
+      Job URL
+      <input formControlName="jobUrl" type="url" placeholder="https://…" />
+    </label>
+
+    <label>
+      Salary
+      <input formControlName="salaryRange" placeholder="e.g. $80k-$100k" />
+    </label>
+    <label>
+      Status *
+      <select formControlName="status">
+        @for (s of statuses; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Applied on
+      <input formControlName="appliedDate" type="date" />
+    </label>
+
+    <label>
+      Notes
+      <textarea formControlName="notes" rows="4"></textarea>
+    </label>
+
+    @if (error()) {
+      <p class="form-error">{{ error() }}</p>
+    }
+
+    <div class="actions">
+      <a routerLink="/applications" class="cancel">Cancel</a>
+      <button type="submit" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : 'Save' }}
+      </button>
+    </div>
+  </form>
+</div>

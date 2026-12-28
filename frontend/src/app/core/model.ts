@@ -41,3 +41,13 @@ export interface Page<T> {
   totalElements: number;
   totalPages: number;
 }
+export interface JobApplicationRequest{
+  company: string;
+  position: string;
+  location: string | null;
+  jobUrl: string | null;
+  salaryRange: string | null;
+  status: ApplicationStatus;
+  appliedDate: string | null;
+  notes: string | null;
+}

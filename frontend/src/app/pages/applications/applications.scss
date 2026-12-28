@@ -22,3 +22,17 @@
     padding: 0.6rem 1.2rem;
   }
 }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add {
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { JobApplication, Page } from './model';
+import { JobApplication, JobApplicationRequest, Page } from './model';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -22,5 +22,9 @@ const params: Record<string, string | number> = {
       params['q'] = q;
     }
     return this.http.get<Page<JobApplication>>('/api/applications',{ params });
+  }
+
+  create(request: JobApplicationRequest): Observable<JobApplication>{
+    return this.http.post<JobApplication>('/api/applications',request);
   }
 }
